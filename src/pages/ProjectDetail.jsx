@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import { SiGithub } from "react-icons/si";
+import { FiExternalLink } from "react-icons/fi";
 import { projects } from "../data/projects";
 import { techIcons } from "../data/techIcons";
 import { useLanguage } from "../context/LanguageContext";
@@ -33,7 +35,7 @@ const ProjectDetail = () => {
         style={{ background: "var(--bg-radial)" }}
       />
 
-      <div className="relative z-10 mx-auto max-w-3xl px-6 py-12 max-sm:pb-24">
+      <div className="relative z-10 mx-auto max-w-6xl px-6 py-12 max-sm:pb-24">
         <PageHeader back="/" backLabel={t("projects.back")} />
 
         <div className="flex items-center justify-between gap-2 mb-1 flex-wrap">
@@ -44,7 +46,40 @@ const ProjectDetail = () => {
             <span className="text-xs text-muted shrink-0">{project.date}</span>
           )}
         </div>
-        <p className="text-muted text-sm mb-8">{field("description")}</p>
+        <p className="text-muted text-sm mb-5">{field("description")}</p>
+
+        {(project.repo || project.demo) && (
+          <div className="flex flex-wrap items-center gap-2.5 mb-8">
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/20 bg-slate-100 dark:bg-white/10 px-4 py-1.5 text-xs font-semibold text-slate-700 dark:text-white/85 transition hover:bg-slate-200 dark:hover:bg-white/20"
+                onClick={() =>
+                  trackEvent("project_link_click", { project: project.id, type: "repo" })
+                }
+              >
+                <SiGithub className="text-sm" />
+                {t("projects.repo")}
+              </a>
+            )}
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 dark:bg-blue-500/15 px-4 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 transition hover:bg-blue-500/20"
+                onClick={() =>
+                  trackEvent("project_link_click", { project: project.id, type: "demo" })
+                }
+              >
+                {t("projects.live_site")}
+                <FiExternalLink className="text-xs" />
+              </a>
+            )}
+          </div>
+        )}
 
         <Section title={t("projects.problem")}>{field("problem")}</Section>
         <Section title={t("projects.solution")}>{field("solution")}</Section>
@@ -79,7 +114,7 @@ const ProjectDetail = () => {
         <SectionTitle className="text-sm mb-3">
           {t("projects.screenshots")}
         </SectionTitle>
-        <div className="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-white/15">
+        <div className="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden border border-slate-200/60 dark:border-white/[0.06] surface-card">
           {project.screenshots.map((src, i) => (
             <button
               key={src}

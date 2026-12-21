@@ -7,7 +7,7 @@ const NotFound = () => {
   const { t } = useLanguage()
 
   return (
-    <div className="mx-auto max-w-3xl px-6 pt-12 pb-4">
+    <div className="mx-auto max-w-6xl px-6 pt-12 pb-4">
       <PageHeader />
 
       <div className="flex flex-col items-center justify-center min-h-[70vh] text-center">

@@ -34,6 +34,7 @@ const Blog = () => {
   const typeLabel = {
     playground: { label: t('blog.types.playground'), style: 'bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-300 border border-blue-500/20 dark:border-blue-500/25' },
     pildora:    { label: t('blog.types.pildora'),    style: 'bg-amber-500/10  dark:bg-amber-500/15  text-amber-700  dark:text-amber-300  border border-amber-500/20  dark:border-amber-500/25'  },
+    articulo:   { label: t('blog.types.articulo'),   style: 'bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 dark:border-emerald-500/25' },
   }
 
   const q = query.trim().toLowerCase()
@@ -49,7 +50,7 @@ const Blog = () => {
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-slate-50 dark:bg-black transition-colors duration-300">
       <div className="absolute inset-0 z-0" style={{ background: 'var(--bg-radial)' }} />
-      <div className="relative z-10 mx-auto max-w-5xl px-6 py-12 slide-in-blurred-top max-sm:pb-24">
+      <div className="relative z-10 mx-auto max-w-6xl px-6 py-12 slide-in-blurred-top max-sm:pb-24">
 
         <PageHeader back="/" backLabel={t('blog.back')} />
 
@@ -110,7 +111,7 @@ const Blog = () => {
               return (
                 <div
                   key={slug}
-                  className="group relative rounded-xl border border-slate-200/60 dark:border-white/10 bg-white/40 dark:bg-white/5 backdrop-blur-md p-5 transition hover:bg-white/80 dark:hover:bg-white/10 hover:border-slate-300/80 dark:hover:border-white/20"
+                  className="group relative rounded-xl border border-slate-200/50 dark:border-white/[0.06] bg-white/55 dark:bg-white/[0.04] surface-card backdrop-blur-md p-5 transition hover:bg-white/80 dark:hover:bg-white/[0.08] hover:border-slate-300/70 dark:hover:border-white/[0.12]"
                 >
                   <Link
                     to={slug}

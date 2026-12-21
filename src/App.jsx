@@ -4,6 +4,8 @@ import Home from "./pages/Home";
 import Blog from "./pages/Blog";
 import ProjectDetail from "./pages/ProjectDetail";
 import ElixirHelloWorld from "./pages/posts/ElixirHelloWorld";
+import McpGuide from "./pages/posts/McpGuide";
+import PactoxArticle from "./pages/posts/PactoxArticle";
 import NotFound from "./pages/NotFound";
 import Layout from "./components/Layout";
 import ScrollToTop from "./components/ScrollToTop";
@@ -71,6 +73,8 @@ const App = () => {
           <Route path="/" element={<Home />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/elixir-hello-world" element={<ElixirHelloWorld />} />
+          <Route path="/blog/model-context-protocol-mcp" element={<McpGuide />} />
+          <Route path="/blog/pactox-mcp-contract-auditor" element={<PactoxArticle />} />
           <Route path="/projects/:slug" element={<ProjectDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
