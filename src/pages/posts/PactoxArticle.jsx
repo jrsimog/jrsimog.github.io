@@ -369,33 +369,49 @@ const PactoxArticle = () => {
             {[
               {
                 name: "pactox-core",
+                sourceLabel: "Cargo.toml",
+                sourceUrl: "https://github.com/jrsimog/pactox/blob/v0.2.0/crates/pactox-core/Cargo.toml",
                 desc_es:
-                  "Núcleo puro de dominio sin I/O, sin tokio y sin clap: canonicalización SHA-256, diff con inferencia SemVer, compatibilidad, tokens, seguridad, scorecard y SARIF 2.1.0.",
+                  "Núcleo puro de dominio sin I/O, sin tokio y sin clap: solo depende de serde, serde_json, sha2 y thiserror para canonicalización SHA-256, diff con inferencia SemVer, compatibilidad, tokens, seguridad, scorecard y SARIF 2.1.0.",
                 desc_en:
-                  "Pure domain crate with zero I/O, zero tokio and zero clap: SHA-256 canonicalization, SemVer diffing, compatibility, tokens, security, scorecard and SARIF 2.1.0.",
+                  "Pure domain crate with zero I/O, zero tokio and zero clap: depends only on serde, serde_json, sha2 and thiserror for SHA-256 canonicalization, SemVer diffing, compatibility, tokens, security, scorecard and SARIF 2.1.0.",
               },
               {
                 name: "pactox-transport",
+                sourceLabel: "Cargo.toml",
+                sourceUrl: "https://github.com/jrsimog/pactox/blob/v0.2.0/crates/pactox-transport/Cargo.toml",
                 desc_es:
-                  "Cliente JSON-RPC 2.0 sobre stdio y Streamable HTTP o SSE legado, acotado a 16 MiB por frame y 100 páginas, timeouts con kill_on_drop(true), bloqueo de redirecciones, validación same-origin en SSE, redacción de secretos y smoke --execute solo lectura.",
+                  "Aquí vive tokio (rt, process, io-util, time) junto con reqwest rustls para la captura async JSON-RPC 2.0 sobre stdio y Streamable HTTP o SSE legado, acotada a 16 MiB por frame y 100 páginas, timeouts con kill_on_drop(true), bloqueo de redirecciones, validación same-origin en SSE, redacción de secretos y smoke --execute solo lectura.",
                 desc_en:
-                  "Bounded JSON-RPC 2.0 client over stdio and Streamable HTTP or legacy SSE, capped at 16 MiB per frame and 100 pages, per-request timeouts with kill_on_drop(true), redirects disabled, same-origin SSE checks, secret redaction and read-only smoke --execute.",
+                  "This crate uses tokio (rt, process, io-util, time) and reqwest with rustls for async JSON-RPC 2.0 capture over stdio and Streamable HTTP or legacy SSE, capped at 16 MiB per frame and 100 pages, per-request timeouts with kill_on_drop(true), redirects disabled, same-origin SSE checks, secret redaction and read-only smoke --execute.",
               },
               {
                 name: "pactox-cli",
+                sourceLabel: "Cargo.toml",
+                sourceUrl: "https://github.com/jrsimog/pactox/blob/v0.2.0/crates/pactox-cli/Cargo.toml",
                 desc_es:
-                  "Capa delgada con clap, lectura estricta de .pactox.toml con deny_unknown_fields, baseline_mode para adopción gradual, Step Summaries sanitizados y códigos de salida 0, 2 y 10 a 13.",
+                  "Capa delgada con clap que no declara tokio directo, sino que compone pactox-core y pactox-transport. Añade lectura estricta de .pactox.toml con deny_unknown_fields, baseline_mode para adopción gradual, Step Summaries sanitizados y códigos de salida 0, 2 y 10 a 13.",
                 desc_en:
-                  "Thin clap wrapper with strict .pactox.toml parsing using deny_unknown_fields, gradual baseline_mode, sanitized Step Summaries and CI exit codes 0, 2 and 10 to 13.",
+                  "Thin clap wrapper that does not declare tokio directly and composes pactox-core and pactox-transport. Adds strict .pactox.toml parsing with deny_unknown_fields, gradual baseline_mode, sanitized Step Summaries and CI exit codes 0, 2 and 10 to 13.",
               },
             ].map((crate) => (
               <div
                 key={crate.name}
                 className="rounded-xl border border-slate-200/70 dark:border-white/10 bg-white/50 dark:bg-white/5 p-4"
               >
-                <code className="text-sm font-mono font-bold text-orange-600 dark:text-orange-300">
-                  {crate.name}
-                </code>
+                <div className="flex items-center justify-between gap-2">
+                  <code className="text-sm font-mono font-bold text-orange-600 dark:text-orange-300">
+                    {crate.name}
+                  </code>
+                  <a
+                    href={crate.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[11px] text-accent hover:underline"
+                  >
+                    {crate.sourceLabel}
+                  </a>
+                </div>
                 <p className="text-muted text-xs leading-relaxed mt-2">
                   {isEs ? crate.desc_es : crate.desc_en}
                 </p>
@@ -484,9 +500,15 @@ const PactoxArticle = () => {
             <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-semibold text-sm mb-3">
               <FiCheckCircle />
               <span>
-                {isEs
-                  ? "Resultado real en jrsimog/whatsapp-mcp-rs PR #9"
-                  : "Live result on jrsimog/whatsapp-mcp-rs PR #9"}
+                {isEs ? "Resultado real en " : "Live result on "}
+                <a
+                  href="https://github.com/jrsimog/whatsapp-mcp-rs/pull/9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-emerald-900 dark:hover:text-emerald-100"
+                >
+                  jrsimog/whatsapp-mcp-rs PR #9
+                </a>
               </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -572,6 +594,58 @@ const PactoxArticle = () => {
           <ul className="space-y-2 text-xs text-muted leading-relaxed">
             <li>
               <a
+                href="https://github.com/jrsimog/pactox/blob/v0.2.0/Cargo.toml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                jrsimog/pactox v0.2.0 · Cargo.toml
+              </a>{" "}
+              {isEs
+                ? "Define tokio con features rt, process, io-util y time, reqwest con rustls-tls-webpki-roots y unsafe_code = forbid."
+                : "Declares tokio with rt, process, io-util and time features, reqwest with rustls-tls-webpki-roots and unsafe_code = forbid."}
+            </li>
+            <li>
+              <a
+                href="https://github.com/jrsimog/pactox/blob/v0.2.0/crates/pactox-core/Cargo.toml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                jrsimog/pactox v0.2.0 · pactox-core/Cargo.toml
+              </a>{" "}
+              {isEs
+                ? "Respalda que el núcleo no declara tokio ni clap; solo serde, serde_json, sha2 y thiserror."
+                : "Confirms the core crate omits tokio and clap, depending only on serde, serde_json, sha2 and thiserror."}
+            </li>
+            <li>
+              <a
+                href="https://github.com/jrsimog/pactox/blob/v0.2.0/crates/pactox-transport/Cargo.toml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                jrsimog/pactox v0.2.0 · pactox-transport/Cargo.toml
+              </a>{" "}
+              {isEs
+                ? "Respalda que tokio y reqwest viven en la capa de transporte para captura async."
+                : "Confirms tokio and reqwest live in the transport crate for async capture."}
+            </li>
+            <li>
+              <a
+                href="https://github.com/jrsimog/pactox/blob/v0.2.0/crates/pactox-cli/Cargo.toml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                jrsimog/pactox v0.2.0 · pactox-cli/Cargo.toml
+              </a>{" "}
+              {isEs
+                ? "Respalda que la CLI usa clap y compone pactox-core con pactox-transport sin declarar tokio directo."
+                : "Confirms the CLI uses clap and composes pactox-core with pactox-transport without declaring tokio directly."}
+            </li>
+            <li>
+              <a
                 href="https://github.com/jrsimog/pactox/blob/v0.2.0/crates/pactox-core/src/rules.rs"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -580,8 +654,8 @@ const PactoxArticle = () => {
                 jrsimog/pactox v0.2.0 · rules.rs
               </a>{" "}
               {isEs
-                ? "Catálogo oficial de las 17 reglas, severidades y familias."
-                : "Canonical catalog of all 17 rules, severities and families."}
+                ? "Define las 17 reglas PX-BRK, PX-CMP, PX-TOK, PX-SEC y PX-ANN con sus severidades."
+                : "Defines all 17 PX-BRK, PX-CMP, PX-TOK, PX-SEC and PX-ANN rules and severities."}
             </li>
             <li>
               <a
@@ -593,8 +667,8 @@ const PactoxArticle = () => {
                 jrsimog/pactox v0.2.0 · exit_codes.rs
               </a>{" "}
               {isEs
-                ? "Definición de códigos de salida 0, 2 y 10 a 13."
-                : "CI exit code definitions 0, 2 and 10 through 13."}
+                ? "Declara EXIT_OK 0, EXIT_RUNTIME 2, EXIT_BREAKING 10, EXIT_COMPAT 11, EXIT_BUDGET 12 y EXIT_SECURITY 13."
+                : "Declares EXIT_OK 0, EXIT_RUNTIME 2, EXIT_BREAKING 10, EXIT_COMPAT 11, EXIT_BUDGET 12 and EXIT_SECURITY 13."}
             </li>
             <li>
               <a
@@ -606,8 +680,8 @@ const PactoxArticle = () => {
                 jrsimog/pactox v0.2.0 · action.yml
               </a>{" "}
               {isEs
-                ? "Inputs http, headers, comment y resolución version: auto desde Cargo.toml."
-                : "Inputs http, headers, comment and version: auto resolution from Cargo.toml."}
+                ? "Declara inputs http, headers, comment y la resolución version: auto leyendo Cargo.toml."
+                : "Declares inputs http, headers, comment and version: auto resolution reading Cargo.toml."}
             </li>
             <li>
               <a
@@ -619,8 +693,8 @@ const PactoxArticle = () => {
                 jrsimog/pactox v0.2.0 · README.md
               </a>{" "}
               {isEs
-                ? "Novedades v0.2.0, microbenchmarks Criterion sobre 50 y 200 herramientas y empaquetado GHCR/Homebrew."
-                : "v0.2.0 features, Criterion microbenchmarks across 50 and 200 tools and GHCR/Homebrew packaging."}
+                ? "Documenta los microbenchmarks Criterion de 50 y 200 herramientas y el empaquetado GHCR, Homebrew y cargo-binstall."
+                : "Documents Criterion microbenchmarks for 50 and 200 tools plus GHCR, Homebrew and cargo-binstall packaging."}
             </li>
             <li>
               <a
@@ -632,8 +706,34 @@ const PactoxArticle = () => {
                 jrsimog/whatsapp-mcp-rs · mcp-contract.yml
               </a>{" "}
               {isEs
-                ? "Workflow real en PR #9 ejecutado con v0.1.0 pineado al SHA 527209c1 sobre 47 herramientas."
-                : "Live workflow on PR #9 executed with v0.1.0 pinned to SHA 527209c1 across 47 tools."}
+                ? "Workflow real con jrsimog/pactox v0.1.0 pineado al SHA 527209c1 y subida de pactox.sarif."
+                : "Live workflow pinning jrsimog/pactox v0.1.0 to SHA 527209c1 and uploading pactox.sarif."}
+            </li>
+            <li>
+              <a
+                href="https://github.com/jrsimog/whatsapp-mcp-rs/blob/main/mcp.lock.json"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                jrsimog/whatsapp-mcp-rs · mcp.lock.json
+              </a>{" "}
+              {isEs
+                ? "Snapshot real que respalda las 47 herramientas, 3 resources y 3 prompts auditados."
+                : "Committed snapshot backing the 47 tools, 3 resources and 3 prompts audited."}
+            </li>
+            <li>
+              <a
+                href="https://github.com/jrsimog/whatsapp-mcp-rs/pull/9"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                jrsimog/whatsapp-mcp-rs · PR #9
+              </a>{" "}
+              {isEs
+                ? "Ejecución real en CI con Score 100/100 Grade A y cero alertas nuevas en Code Scanning."
+                : "Live CI run recording Score 100/100 Grade A and zero new Code Scanning alerts."}
             </li>
             <li>
               <a
