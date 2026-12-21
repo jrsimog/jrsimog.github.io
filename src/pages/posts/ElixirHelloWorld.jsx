@@ -368,7 +368,7 @@ const ElixirHelloWorld = () => {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-6 py-12 max-sm:pb-24">
+      <div className="relative z-10 mx-auto max-w-6xl px-6 py-12 max-sm:pb-24">
         <PageHeader
           back="/blog"
           backLabel={t("nav.back_blog")}
@@ -626,6 +626,55 @@ const ElixirHelloWorld = () => {
             </div>
           </div>
         )}
+
+        <section className="mt-8 mb-6" aria-labelledby="elixir-sources-heading">
+          <SectionTitle id="elixir-sources-heading" className="text-sm mb-3">
+            {lang === "es"
+              ? "Fuentes y referencias verificadas"
+              : "Verified sources and references"}
+          </SectionTitle>
+          <ul className="space-y-2 text-xs text-muted leading-relaxed">
+            <li>
+              <a
+                href="https://hexdocs.pm/elixir/IO.html#puts/2"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                HexDocs · IO.puts/2
+              </a>{" "}
+              {lang === "es"
+                ? "Imprime item en :stdio con salto de línea final y retorna :ok."
+                : "Writes item to :stdio with a trailing newline and returns :ok."}
+            </li>
+            <li>
+              <a
+                href="https://hexdocs.pm/iex/IEx.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                HexDocs · IEx
+              </a>{" "}
+              {lang === "es"
+                ? "Documentación oficial de la consola interactiva de Elixir."
+                : "Official documentation for Elixir's interactive shell."}
+            </li>
+            <li>
+              <a
+                href="https://hexdocs.pm/elixir/introduction.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                HexDocs · Elixir Introduction
+              </a>{" "}
+              {lang === "es"
+                ? "Guía oficial para ejecutar IEx y archivos .ex con elixir."
+                : "Official guide for running IEx and .ex scripts with elixir."}
+            </li>
+          </ul>
+        </section>
 
         <PostNav slug={SLUG} />
       </div>

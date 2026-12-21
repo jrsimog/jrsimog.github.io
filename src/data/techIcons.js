@@ -3,12 +3,17 @@ import {
   SiPython, SiSpring, SiGooglecloud, SiTypescript, SiJavascript,
   SiReact, SiNodedotjs, SiLaravel, SiAngular, SiOpenjdk, SiExpress, SiDoctrine,
   SiClaude, SiJquery, SiTailwindcss, SiBitbucket, SiJira, SiElectron,
+  SiRust, SiSqlite, SiGithubactions, SiModelcontextprotocol,
 } from 'react-icons/si'
 import { FaAmazon, FaHtml5, FaCss3Alt } from 'react-icons/fa'
 import { TbBrandCSharp } from 'react-icons/tb'
 import { MdCode, MdVpnKey } from 'react-icons/md'
 
 export const techIcons = {
+  'Rust':         { icon: SiRust,            color: '#CE422B', level: 4 },
+  'MCP':          { icon: SiModelcontextprotocol, color: '#8A2BE2', level: 4 },
+  'SQLite':       { icon: SiSqlite,          color: '#44A8E0', level: 4 },
+  'GitHub Actions': { icon: SiGithubactions, color: '#2088FF', level: 4 },
   'Elixir':       { icon: SiElixir,          color: '#A07CF8', level: 4 },
   'Phoenix':      { icon: SiPhoenixframework, color: '#FD4F00', level: 4 },
   'HEEx':         { icon: SiPhoenixframework, color: '#FD4F00', level: 4 },

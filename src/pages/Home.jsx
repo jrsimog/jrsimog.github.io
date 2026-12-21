@@ -70,33 +70,40 @@ const PREVIEW = 2;
 
 const socialStyles = {
   github: {
-    style: { backgroundColor: "rgba(71, 85, 105, 0.06)", color: "inherit", backdropFilter: "blur(6px)" },
-    ripple: "rgba(71, 85, 105, 0.25)"
+    style: { backgroundColor: "rgba(148, 163, 184, 0.08)", backdropFilter: "blur(6px)" },
+    ripple: "rgba(148, 163, 184, 0.25)",
+    textClass: "text-slate-800 dark:text-slate-100",
   },
   linkedin: {
-    style: { backgroundColor: "rgba(10, 102, 194, 0.08)", color: "#0A66C2", backdropFilter: "blur(6px)" },
-    ripple: "rgba(10, 102, 194, 0.3)"
+    style: { backgroundColor: "rgba(10, 102, 194, 0.1)", backdropFilter: "blur(6px)" },
+    ripple: "rgba(10, 102, 194, 0.3)",
+    textClass: "text-[#0A66C2] dark:text-[#70b5f9]",
   },
   email: {
-    style: { backgroundColor: "rgba(37, 99, 235, 0.08)", color: "#2563eb", backdropFilter: "blur(6px)" },
-    ripple: "rgba(37, 99, 235, 0.3)"
+    style: { backgroundColor: "rgba(37, 99, 235, 0.1)", backdropFilter: "blur(6px)" },
+    ripple: "rgba(37, 99, 235, 0.3)",
+    textClass: "text-[#1d4ed8] dark:text-[#60a5fa]",
   },
   discord: {
-    style: { backgroundColor: "rgba(88, 101, 242, 0.08)", color: "#5865F2", backdropFilter: "blur(6px)" },
-    ripple: "rgba(88, 101, 242, 0.3)"
+    style: { backgroundColor: "rgba(88, 101, 242, 0.1)", backdropFilter: "blur(6px)" },
+    ripple: "rgba(88, 101, 242, 0.3)",
+    textClass: "text-[#4f46e5] dark:text-[#a5b4fc]",
   },
   instagram: {
-    style: { backgroundColor: "rgba(225, 48, 108, 0.08)", color: "#E1306C", backdropFilter: "blur(6px)" },
-    ripple: "rgba(225, 48, 108, 0.3)"
+    style: { backgroundColor: "rgba(225, 48, 108, 0.1)", backdropFilter: "blur(6px)" },
+    ripple: "rgba(225, 48, 108, 0.3)",
+    textClass: "text-[#be185d] dark:text-[#f472b6]",
   },
   x: {
-    style: { backgroundColor: "rgba(20, 23, 26, 0.06)", color: "inherit", backdropFilter: "blur(6px)" },
-    ripple: "rgba(20, 23, 26, 0.25)"
+    style: { backgroundColor: "rgba(148, 163, 184, 0.08)", backdropFilter: "blur(6px)" },
+    ripple: "rgba(148, 163, 184, 0.25)",
+    textClass: "text-slate-800 dark:text-slate-100",
   },
   blog: {
-    style: { backgroundColor: "rgba(59, 130, 246, 0.08)", color: "#3b82f6", backdropFilter: "blur(6px)" },
-    ripple: "rgba(59, 130, 246, 0.3)"
-  }
+    style: { backgroundColor: "rgba(59, 130, 246, 0.1)", backdropFilter: "blur(6px)" },
+    ripple: "rgba(59, 130, 246, 0.3)",
+    textClass: "text-[#1d4ed8] dark:text-[#60a5fa]",
+  },
 };
 
 const getCategory = (name) => {
@@ -166,7 +173,7 @@ const Home = () => {
     : projects;
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-slate-50 dark:bg-black transition-colors duration-300">
+    <div className="relative min-h-screen w-full overflow-hidden bg-slate-50 dark:bg-black text-slate-900 dark:text-white/90 transition-colors duration-300">
       <StickyNav onActiveChange={setNavActive} />
       <div
         className="absolute inset-0 z-0 pointer-events-none"
@@ -202,7 +209,7 @@ const Home = () => {
             <img
               src="https://avatars.githubusercontent.com/u/4277373?v=4"
               alt="José Simó"
-              className="mx-auto mb-5 h-20 w-20 rounded-full border border-slate-200 dark:border-white/20 object-cover"
+              className="mx-auto mb-5 h-20 w-20 rounded-full border border-slate-200/70 dark:border-white/10 object-cover"
             />
             <GradientText
               as="h1"
@@ -226,7 +233,7 @@ const Home = () => {
                 rel="noopener noreferrer"
                 style={socialStyles.github.style}
                 rippleColor={socialStyles.github.ripple}
-                className="flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/20 hover:border-slate-300 dark:hover:border-white/40 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-125 hover:scale-105"
+                className={`flex items-center gap-2 rounded-full border border-slate-200/70 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/20 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-110 hover:scale-105 ${socialStyles.github.textClass}`}
                 onClick={() =>
                   trackEvent("social_click", { platform: "github" })
                 }
@@ -239,23 +246,23 @@ const Home = () => {
                 rel="noopener noreferrer"
                 style={socialStyles.linkedin.style}
                 rippleColor={socialStyles.linkedin.ripple}
-                className="flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/20 hover:border-slate-300 dark:hover:border-white/40 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-125 hover:scale-105"
+                className={`flex items-center gap-2 rounded-full border border-slate-200/70 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/20 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-110 hover:scale-105 ${socialStyles.linkedin.textClass}`}
                 onClick={() =>
                   trackEvent("social_click", { platform: "linkedin" })
                 }
               >
-                <FaLinkedin className="text-base text-[#0A66C2]" /> LinkedIn
+                <FaLinkedin className="text-base" /> LinkedIn
               </RippleButton>
               <RippleButton
                 href="mailto:jrsimog@gmail.com"
                 style={socialStyles.email.style}
                 rippleColor={socialStyles.email.ripple}
-                className="flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/20 hover:border-slate-300 dark:hover:border-white/40 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-125 hover:scale-105"
+                className={`flex items-center gap-2 rounded-full border border-slate-200/70 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/20 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-110 hover:scale-105 ${socialStyles.email.textClass}`}
                 onClick={() =>
                   trackEvent("social_click", { platform: "email" })
                 }
               >
-                <SiGmail className="text-base text-[#EA4335]" /> <T id="home.contact" />
+                <SiGmail className="text-base text-[#EA4335] dark:text-[#f87171]" /> <T id="home.contact" />
               </RippleButton>
               <RippleButton
                 href="https://discord.com/users/jrsimog"
@@ -263,12 +270,12 @@ const Home = () => {
                 rel="noopener noreferrer"
                 style={socialStyles.discord.style}
                 rippleColor={socialStyles.discord.ripple}
-                className="flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/20 hover:border-slate-300 dark:hover:border-white/40 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-125 hover:scale-105"
+                className={`flex items-center gap-2 rounded-full border border-slate-200/70 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/20 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-110 hover:scale-105 ${socialStyles.discord.textClass}`}
                 onClick={() =>
                   trackEvent("social_click", { platform: "discord" })
                 }
               >
-                <SiDiscord className="text-base text-[#5865F2]" /> Discord
+                <SiDiscord className="text-base" /> Discord
               </RippleButton>
               <RippleButton
                 href="https://www.instagram.com/khdtto"
@@ -276,12 +283,12 @@ const Home = () => {
                 rel="noopener noreferrer"
                 style={socialStyles.instagram.style}
                 rippleColor={socialStyles.instagram.ripple}
-                className="flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/20 hover:border-slate-300 dark:hover:border-white/40 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-125 hover:scale-105"
+                className={`flex items-center gap-2 rounded-full border border-slate-200/70 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/20 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-110 hover:scale-105 ${socialStyles.instagram.textClass}`}
                 onClick={() =>
                   trackEvent("social_click", { platform: "instagram" })
                 }
               >
-                <SiInstagram className="text-base text-[#E1306C]" /> Instagram
+                <SiInstagram className="text-base" /> Instagram
               </RippleButton>
               <RippleButton
                 href="https://x.com/jrsimog"
@@ -289,7 +296,7 @@ const Home = () => {
                 rel="noopener noreferrer"
                 style={socialStyles.x.style}
                 rippleColor={socialStyles.x.ripple}
-                className="flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/20 hover:border-slate-300 dark:hover:border-white/40 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-125 hover:scale-105"
+                className={`flex items-center gap-2 rounded-full border border-slate-200/70 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/20 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-110 hover:scale-105 ${socialStyles.x.textClass}`}
                 onClick={() => trackEvent("social_click", { platform: "x" })}
               >
                 <SiX className="text-base" /> X
@@ -299,7 +306,7 @@ const Home = () => {
                 to="/blog"
                 style={socialStyles.blog.style}
                 rippleColor={socialStyles.blog.ripple}
-                className="flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/20 hover:border-slate-300 dark:hover:border-white/40 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-125 hover:scale-105"
+                className={`flex items-center gap-2 rounded-full border border-slate-200/70 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/20 px-5 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-110 hover:scale-105 ${socialStyles.blog.textClass}`}
                 onClick={() => trackEvent("blog_click", { location: "hero" })}
               >
                 <FaBookOpen className="text-base" /> <T id="home.blog" />
@@ -374,7 +381,7 @@ const Home = () => {
                           : "bg-slate-50 dark:bg-black border-slate-300 dark:border-white/25"
                       }`}
                     />
-                    <div className="rounded-xl border border-slate-200/60 dark:border-white/10 bg-white/40 dark:bg-white/5 backdrop-blur-md px-5 py-4 transition hover:bg-white/80 dark:hover:bg-white/8 hover:border-slate-300/80 dark:hover:border-white/15">
+                    <div className="rounded-xl border border-slate-200/50 dark:border-white/[0.06] bg-white/55 dark:bg-white/[0.04] surface-card backdrop-blur-md px-5 py-4 transition hover:bg-white/80 dark:hover:bg-white/[0.08] hover:border-slate-300/70 dark:hover:border-white/[0.12]">
                       <div className="flex items-start justify-between gap-2 flex-wrap mb-1">
                         <div className="min-w-0">
                           <span className="text-slate-800 dark:text-white/90 font-semibold text-sm">

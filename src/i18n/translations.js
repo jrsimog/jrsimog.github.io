@@ -8,13 +8,13 @@ export const translations = {
     home: {
       role: "Full Stack Developer",
       subtitle: "APIs REST · Microservicios · Docker",
-      bio: "Developer desde 2012. PHP y Symfony en el día a día. Ciudadano del mundo, radicado en Santiago, Chile. Siempre con algo nuevo en el editor — ahora Elixir.",
+      bio: "Developer desde 2012. Especialista en PHP/Symfony, arquitectura Cloud (GCP/AWS) y protección de datos (RAT). Radicado en Santiago, Chile.",
       contact: "Contacto",
       download_cv: "Descargar CV",
       blog: "Blog",
       about_title: "Sobre mí",
       about_text:
-        "Desarrollador Full Stack especializado en sistemas de salud, gestión empresarial y comercio. Apasionado por la tecnología y el impacto que genera en el mundo. Viviendo en Santiago, Chile. En mis tiempos libres hago patinaje urbano.",
+        "Desarrollador Full Stack especializado en sistemas de salud, gestión empresarial y comercio, con sólida experiencia en arquitecturas Cloud (GCP/AWS) y protección de datos (RAT). Apasionado por la tecnología y el impacto que genera en el mundo. Viviendo en Santiago, Chile. En mis tiempos libres hago patinaje urbano.",
       stack_title: "Stack",
       contact_title: "Contacto",
       contact_text:
@@ -31,6 +31,7 @@ export const translations = {
       types: {
         playground: "Playground",
         pildora: "Píldora",
+        articulo: "Artículo",
       },
       see_blog: "Ver el blog",
       back_home: "Volver al inicio",
@@ -64,6 +65,8 @@ export const translations = {
       stack_used: "Stack",
       screenshots: "Capturas",
       back: "← Volver",
+      repo: "GitHub",
+      live_site: "Sitio y docs",
     },
   },
 
@@ -76,13 +79,13 @@ export const translations = {
     home: {
       role: "Full Stack Developer",
       subtitle: "REST APIs · Microservices · Docker",
-      bio: "Developer since 2012. PHP and Symfony day to day. Citizen of the world, based in Santiago, Chile. Always something new in the editor — now Elixir.",
+      bio: "Developer since 2012. Specialist in PHP/Symfony, Cloud architecture (GCP/AWS), and data protection (RAT). Based in Santiago, Chile.",
       contact: "Contact",
       download_cv: "Download CV",
       blog: "Blog",
       about_title: "About me",
       about_text:
-        "Full Stack Developer specialized in healthcare, enterprise and commerce systems. Passionate about technology and the impact it creates in the world. Living in Santiago, Chile. In my free time I do urban skating.",
+        "Full Stack Developer specialized in healthcare, enterprise and commerce systems, with a strong focus on Cloud architectures (GCP/AWS) and data protection (RAT). Passionate about technology and the impact it creates in the world. Living in Santiago, Chile. In my free time I do urban skating.",
       stack_title: "Stack",
       contact_title: "Contact",
       contact_text:
@@ -99,6 +102,7 @@ export const translations = {
       types: {
         playground: "Playground",
         pildora: "Pill",
+        articulo: "Article",
       },
       see_blog: "See the blog",
       back_home: "Back to home",
@@ -132,6 +136,8 @@ export const translations = {
       stack_used: "Stack",
       screenshots: "Screenshots",
       back: "← Back",
+      repo: "GitHub",
+      live_site: "Live docs",
     },
   },
 };
