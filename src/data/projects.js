@@ -3,17 +3,17 @@ export const projects = [
     id: "pactox",
     name: "Pactox",
     description_es:
-      "Auditor offline en Rust para contratos MCP: captura live stdio, diffs con SemVer, compatibilidad multi-LLM, presupuesto de tokens, seguridad y SARIF 2.1.0.",
+      "Auditor offline en Rust para contratos MCP: captura stdio y Streamable HTTP/SSE, diffs con SemVer, compatibilidad multi-LLM, tokens, seguridad y SARIF 2.1.0.",
     description_en:
-      "Offline Rust auditor for MCP contracts: live stdio capture, SemVer diffs, multi-LLM compatibility, token budgets, security scans and SARIF 2.1.0.",
+      "Offline Rust auditor for MCP contracts: stdio and Streamable HTTP/SSE capture, SemVer diffs, multi-LLM compatibility, token budgets, security and SARIF 2.1.0.",
     problem_es:
       "Las pruebas unitarias verifican que el código de un servidor MCP responde bien en local, pero no detectan cambios silenciosos en tools/list, esquemas JSON incompatibles entre Claude, Gemini y OpenAI, crecimiento descontrolado de tokens en cada PR ni inyecciones ocultas con Unicode invisible o escapes ANSI.",
     problem_en:
       "Unit tests verify that an MCP server handler works locally, yet miss silent breaking drift in tools/list, JSON Schema incompatibilities across Claude, Gemini and OpenAI, PR token bloat and hidden prompt-injection vectors using invisible Unicode or raw ANSI escapes.",
     solution_es:
-      "Un binario estático en Rust Edition 2024 dividido en tres crates: pactox-core con toda la lógica pura sin I/O, pactox-transport para captura stdio acotada a 16 MiB y 100 páginas con redacción de credenciales, y pactox-cli con configuración estricta .pactox.toml. Ejecuta 17 reglas deterministas en 5 motores, genera lockfiles canónicos SHA-256, códigos de salida de CI del 0 al 13, reportes SARIF 2.1.0 para GitHub Code Scanning y GitHub Action pineable por SHA con SHA256SUMS y SLSA provenance para 5 targets.",
+      "Un binario estático en Rust Edition 2024 dividido en tres crates: pactox-core con toda la lógica pura sin I/O, pactox-transport para captura stdio y Streamable HTTP o SSE legado acotada a 16 MiB y 100 páginas con redacción de credenciales y smoke --execute solo lectura, y pactox-cli con configuración estricta .pactox.toml. Ejecuta 17 reglas deterministas en 5 motores, genera lockfiles canónicos SHA-256, códigos de salida de CI del 0 al 13, comentarios sticky sanitizados en PRs, reportes SARIF 2.1.0 para GitHub Code Scanning y GitHub Action pineable por SHA con SHA256SUMS y SLSA provenance para 5 targets.",
     solution_en:
-      "A single static Rust Edition 2024 binary split across three crates: pactox-core with pure I/O-free domain logic, pactox-transport for bounded live stdio capture capped at 16 MiB and 100 pages with credential redaction, and pactox-cli with strict .pactox.toml parsing. It runs 17 deterministic rules across 5 engines, emits canonical SHA-256 lockfiles, CI exit codes 0 through 13, SARIF 2.1.0 reports for GitHub Code Scanning and a SHA-pinnable GitHub Action with SHA256SUMS and SLSA provenance across 5 release targets.",
+      "A single static Rust Edition 2024 binary split across three crates: pactox-core with pure I/O-free domain logic, pactox-transport for bounded stdio and Streamable HTTP or legacy SSE capture capped at 16 MiB and 100 pages with credential redaction and read-only smoke --execute, and pactox-cli with strict .pactox.toml parsing. It runs 17 deterministic rules across 5 engines, emits canonical SHA-256 lockfiles, CI exit codes 0 through 13, sanitized sticky PR comments, SARIF 2.1.0 reports for GitHub Code Scanning and a SHA-pinnable GitHub Action with SHA256SUMS and SLSA provenance across 5 release targets.",
     outcome_es:
       "Auditorías offline en 396.5 µs para 50 herramientas y 1.47 ms para 200 herramientas según Criterion. Validado en producción sobre whatsapp-mcp-rs PR #9 con Score 100/100 Grade A, 47 herramientas analizadas en 26 ms y cero alertas en GitHub Code Scanning.",
     outcome_en:

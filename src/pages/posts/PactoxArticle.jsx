@@ -94,10 +94,11 @@ const workflowSnippet = `permissions:
   security-events: write
 
 steps:
-  - uses: jrsimog/pactox@527209c14e7968ce6b5934f345952c4262bf8412 # v0.1.0
+  - uses: jrsimog/pactox@28ff099413666f8c85725e6107be06ca5b7fd16c # v0.2.0
     with:
-      version: v0.1.0
       stdio: './target/release/my-mcp-server mcp'
+      # o un endpoint remoto:
+      # http: 'https://mcp.example.com/mcp'
       sarif-output: pactox.sarif
   - if: always()
     uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
@@ -376,9 +377,9 @@ const PactoxArticle = () => {
               {
                 name: "pactox-transport",
                 desc_es:
-                  "Cliente JSON-RPC 2.0 sobre stdio acotado a 16 MiB por frame y 100 páginas, timeouts con kill_on_drop(true), drenaje de stderr y redacción de secretos en argumentos.",
+                  "Cliente JSON-RPC 2.0 sobre stdio y Streamable HTTP o SSE legado, acotado a 16 MiB por frame y 100 páginas, timeouts con kill_on_drop(true), bloqueo de redirecciones, validación same-origin en SSE, redacción de secretos y smoke --execute solo lectura.",
                 desc_en:
-                  "Bounded live JSON-RPC 2.0 stdio client capped at 16 MiB per frame and 100 pages, per-request timeouts with kill_on_drop(true), stderr draining and secret argument redaction.",
+                  "Bounded JSON-RPC 2.0 client over stdio and Streamable HTTP or legacy SSE, capped at 16 MiB per frame and 100 pages, per-request timeouts with kill_on_drop(true), redirects disabled, same-origin SSE checks, secret redaction and read-only smoke --execute.",
               },
               {
                 name: "pactox-cli",
@@ -466,8 +467,8 @@ const PactoxArticle = () => {
           </SectionTitle>
           <p className="text-body text-sm leading-relaxed mb-4">
             {isEs
-              ? "Con pactox init --github-workflow y pactox snapshot --stdio generas la configuración base en segundos. En producción lo pineas por SHA completo junto con version: v0.1.0 y subes pactox.sarif a GitHub Code Scanning:"
-              : "Run pactox init --github-workflow and pactox snapshot --stdio to bootstrap config in seconds. In CI, pin the full commit SHA alongside version: v0.1.0 and upload pactox.sarif to GitHub Code Scanning:"}
+              ? <>Con pactox init --github-workflow y pactox snapshot --stdio o --http generas la configuración base en segundos. Desde <strong>Pactox</strong> v0.2.0, al pinear la Action por SHA completo el modo version: auto resuelve la versión leyendo el Cargo.toml del ref pineado y también soporta comment: &apos;true&apos; para dejar un comentario fijo y sanitizado por PR:</>
+              : <>Run pactox init --github-workflow and pactox snapshot --stdio or --http to bootstrap config in seconds. Starting in <strong>Pactox</strong> v0.2.0, version: auto reads the pinned Action&apos;s Cargo.toml when pinned by commit SHA and also supports comment: &apos;true&apos; for a single sanitized sticky PR comment:</>}
           </p>
 
           <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-900 dark:bg-black/75 overflow-hidden mb-6">
@@ -530,12 +531,12 @@ const PactoxArticle = () => {
 
         <section className="mb-8 rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/50 dark:bg-white/5 p-6">
           <h2 className="text-sub text-lg font-bold mb-2">
-            {isEs ? <>Explora <strong>Pactox</strong> v0.1.0</> : <>Explore <strong>Pactox</strong> v0.1.0</>}
+            {isEs ? <>Explora <strong>Pactox</strong> v0.2.0</> : <>Explore <strong>Pactox</strong> v0.2.0</>}
           </h2>
           <p className="text-body text-sm leading-relaxed mb-4">
             {isEs
-              ? "Publicado con binarios estáticos, SHA256SUMS y SLSA provenance para Linux, macOS y Windows bajo licencia dual MIT / Apache-2.0."
-              : "Shipped with static binaries, SHA256SUMS and SLSA provenance for Linux, macOS and Windows under dual MIT / Apache-2.0 licensing."}
+              ? "Publicado con captura stdio y Streamable HTTP/SSE, smoke --execute de solo lectura, comentarios sticky en PRs, imagen distroless GHCR, plantilla Homebrew, metadatos cargo-binstall, binarios estáticos con SHA256SUMS y SLSA provenance para Linux, macOS y Windows bajo licencia dual MIT / Apache-2.0."
+              : "Shipped with stdio and Streamable HTTP/SSE capture, read-only smoke --execute, sticky PR comments, distroless GHCR image, Homebrew formula template, cargo-binstall metadata, static binaries with SHA256SUMS and SLSA provenance for Linux, macOS and Windows under dual MIT / Apache-2.0 licensing."}
           </p>
           <div className="flex flex-wrap gap-2.5">
             <a
@@ -571,12 +572,12 @@ const PactoxArticle = () => {
           <ul className="space-y-2 text-xs text-muted leading-relaxed">
             <li>
               <a
-                href="https://github.com/jrsimog/pactox/blob/v0.1.0/crates/pactox-core/src/rules.rs"
+                href="https://github.com/jrsimog/pactox/blob/v0.2.0/crates/pactox-core/src/rules.rs"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline"
               >
-                jrsimog/pactox v0.1.0 · rules.rs
+                jrsimog/pactox v0.2.0 · rules.rs
               </a>{" "}
               {isEs
                 ? "Catálogo oficial de las 17 reglas, severidades y familias."
@@ -584,12 +585,12 @@ const PactoxArticle = () => {
             </li>
             <li>
               <a
-                href="https://github.com/jrsimog/pactox/blob/v0.1.0/crates/pactox-cli/src/exit_codes.rs"
+                href="https://github.com/jrsimog/pactox/blob/v0.2.0/crates/pactox-cli/src/exit_codes.rs"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline"
               >
-                jrsimog/pactox v0.1.0 · exit_codes.rs
+                jrsimog/pactox v0.2.0 · exit_codes.rs
               </a>{" "}
               {isEs
                 ? "Definición de códigos de salida 0, 2 y 10 a 13."
@@ -597,16 +598,29 @@ const PactoxArticle = () => {
             </li>
             <li>
               <a
-                href="https://github.com/jrsimog/pactox/blob/v0.1.0/README.md"
+                href="https://github.com/jrsimog/pactox/blob/v0.2.0/action.yml"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline"
               >
-                jrsimog/pactox v0.1.0 · README.md
+                jrsimog/pactox v0.2.0 · action.yml
               </a>{" "}
               {isEs
-                ? "Microbenchmarks Criterion sobre 50 y 200 herramientas y arquitectura del workspace."
-                : "Criterion microbenchmarks across 50 and 200 tools and workspace architecture."}
+                ? "Inputs http, headers, comment y resolución version: auto desde Cargo.toml."
+                : "Inputs http, headers, comment and version: auto resolution from Cargo.toml."}
+            </li>
+            <li>
+              <a
+                href="https://github.com/jrsimog/pactox/blob/v0.2.0/README.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                jrsimog/pactox v0.2.0 · README.md
+              </a>{" "}
+              {isEs
+                ? "Novedades v0.2.0, microbenchmarks Criterion sobre 50 y 200 herramientas y empaquetado GHCR/Homebrew."
+                : "v0.2.0 features, Criterion microbenchmarks across 50 and 200 tools and GHCR/Homebrew packaging."}
             </li>
             <li>
               <a
@@ -618,8 +632,8 @@ const PactoxArticle = () => {
                 jrsimog/whatsapp-mcp-rs · mcp-contract.yml
               </a>{" "}
               {isEs
-                ? "Workflow real con SHA 527209c1 y auditoría sobre 47 herramientas en PR #9."
-                : "Live workflow pinned to SHA 527209c1 auditing 47 tools on PR #9."}
+                ? "Workflow real en PR #9 ejecutado con v0.1.0 pineado al SHA 527209c1 sobre 47 herramientas."
+                : "Live workflow on PR #9 executed with v0.1.0 pinned to SHA 527209c1 across 47 tools."}
             </li>
             <li>
               <a
